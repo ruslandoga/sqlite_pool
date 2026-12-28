@@ -1,6 +1,6 @@
 # GitHub Issues
 
-Store specs and tickets in [ruslandoga/sqlite_readers](https://github.com/ruslandoga/sqlite_readers/issues).
+Store specs and tickets in [ruslandoga/sqlite_pool](https://github.com/ruslandoga/sqlite_pool/issues).
 Before publishing, run `gh repo view --json nameWithOwner` from the checkout.
 If it points elsewhere, confirm the target with the user.
 

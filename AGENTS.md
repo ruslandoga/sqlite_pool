@@ -10,4 +10,4 @@ When triaging an issue, choose one category and one state from [the label guide]
 
 ### Domain docs
 
-SQLiteReaders uses one glossary and one set of architecture decisions for the whole library. Read [the domain guide](docs/agents/domain.md) before exploring the code.
+SQLitePool uses one glossary and one set of architecture decisions for the whole library. Read [the domain guide](docs/agents/domain.md) before exploring the code.
