@@ -1,13 +1,15 @@
-## Agent skills
+## Documentation
 
-### Issue tracker
+Keep explanations in the PR description. Add documentation to source files only when the user asks for it.
 
-Use GitHub Issues for specs and tickets. Follow [the tracker guide](docs/agents/issue-tracker.md) when reading, publishing, or linking issues.
+## Architecture
 
-### Triage labels
+If `docs/adr/` exists, consult relevant decisions before changing existing behavior.
 
-When triaging an issue, choose one category and one state from [the label guide](docs/agents/triage-labels.md).
+## Issues
 
-### Domain docs
+Use GitHub Issues for specs and tickets.
 
-SQLitePool uses one glossary and one set of architecture decisions for the whole library. Read [the domain guide](docs/agents/domain.md) before exploring the code.
+## Verification
+
+Verify claims independently before relying on them. For performance claims, reproduce the measurement locally and isolate the change under test. If you cannot verify a claim, say what you checked and what remains uncertain.
