@@ -2,17 +2,19 @@
 
 SQLitePool is an Elixir connection pool for SQLite built on
 [SQLiteNIF](https://github.com/ruslandoga/sqlite_nif).
-The project is in development. The current code is an unfinished reader prototype.
+The project is in development. It currently supports read-only queries.
 
-## Design
+## Read from an existing database
 
-One pool manages a single read-write connection and a configurable number
-of read-only connections to the same database file. A caller checks out a
-connection, runs its queries locally, and returns the connection when done.
+```elixir
+{:ok, pool} = SQLitePool.start_link(database: "app.db", pool_size: 2)
+SQLitePool.read(pool, "SELECT :id AS id", %{":id" => 42})
+# {:ok, %{columns: ["id"], rows: [[42]]}}
+```
 
-The read-write connection handles writes and transactions, including reads
-that need to see pending changes. With write-ahead logging enabled, other
-callers can read committed data on separate connections during a write.
+Readers open on demand. If the file is missing, the read returns a SQLite error.
+The caller runs the query on a borrowed connection. Use trusted SQL because
+connection settings and temporary tables can persist between checkouts.
 
 ## Roadmaps
 
